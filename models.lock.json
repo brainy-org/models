@@ -2,7 +2,7 @@
   "bundles": {
     "arvel-sandbox-guest-amd64": {
       "built_from": {
-        "commit": "75a4333c0429dfa01b316d8ea3e1ffd048c0f086",
+        "commit": "4a1eef0194175d666a22cdffc9139b410a981d9e",
         "dirty": false,
         "repo": "https://github.com/brainy-org/arvel-sandbox"
       },
@@ -12,51 +12,51 @@
           "size": 12528433
         },
         "NOTICE.md": {
-          "sha256": "84fcd21078d3a850c8eac1331a88ef78d99aab0773502fa41f02fd080127e927",
+          "sha256": "e5bfeb8fbd72da24331dbf5018ec139864f41d8a9e1e13ed3c6278df219334a3",
           "size": 2508
         },
         "guest.json": {
-          "sha256": "62ea6c12c64df8c9f71dcf9567675e3844c94f3671198c4d5fe2e0b8fa0e68cc",
+          "sha256": "1e38c505074e663925c1d9c70c7629616997384d68d1dec87a6f6190f40acde4",
           "size": 2742
         },
         "initramfs.cpio.gz": {
-          "sha256": "8fb79bd84d3cc53508f4762bf06bae84a210e160795b8f8b91f12a9f0f5ff965",
-          "size": 13004155
+          "sha256": "8426be13aca49576988d4fe834ad33d3ed42c1b1e4437961b5d47facb0f6b1c2",
+          "size": 13006348
         },
         "packages-sandbox.txt": {
-          "sha256": "970ad4de3a6f1e89201e46b7fc62bb0cb1dbbfcd6a8ffaf50a549a5e91b0748c",
-          "size": 20181
+          "sha256": "eb1d09f2080f274631db5d4f8c7ca0f639bdab689392c7a9537c3f6216d96525",
+          "size": 20206
         },
         "packages-toolbox.txt": {
-          "sha256": "90d2b0abca03c5585ef41bf43aac456a3d9e523e49025fe26379a415ddfdd201",
-          "size": 6841
+          "sha256": "7686426d577f0b73144591b1f72949847aadbca6430630c1310bb25e9e379da8",
+          "size": 6858
         },
         "sandbox-root.img.zst": {
-          "sha256": "1f3ae07c3e41f2f36a70180fec45057eb4bcde688f332438679c85b0a6c009ab",
-          "size": 792298256
+          "sha256": "0b6066eb0439632d1b7359ec5c848b6eaca480441bcfd9106b8c9f8a7be8fcf5",
+          "size": 819911198
         },
         "sandbox-root.vhdx.zst": {
-          "sha256": "b616379e5468a5c81ac1fa5043218e1bb950402485cce37f3c6066cf58f7f64c",
-          "size": 791260207
+          "sha256": "6cb29cd1c36786f5b2e43f0fc9cc5e2db67928bd862fddeaf2ce35172b6ea260",
+          "size": 818178261
         },
         "sandbox-rootfs.tar.zst": {
-          "sha256": "779640d353d3411021b003b5fb7172e0dfe078003dd1149b446aa6e7933bafdf",
-          "size": 448582586
+          "sha256": "f0058bd23ba4553819d34ddc9af13baf3faa96f4df936b7c9e64d9b79eb4dd00",
+          "size": 448620549
         },
         "toolbox-root.img.zst": {
-          "sha256": "cdf3a4d4869a74f823427cad50f08757d63120f2e469bb3493aec975f3189b1c",
-          "size": 438369042
+          "sha256": "a464b8049f3552ab0d6fc81eddfc3cfe98b04dcb2c09d345ad1cab1c836ee304",
+          "size": 512709784
         },
         "toolbox-root.vhdx.zst": {
-          "sha256": "dc44e4162902c5cad7789ed53b14e4cddf5a5200e943858c2c87af0b03b696ec",
-          "size": 438488372
+          "sha256": "c34824acc521177e6293adda496c9dc5044834abe57d41aaeed7c2eae5114521",
+          "size": 512597461
         },
         "toolbox-rootfs.tar.zst": {
-          "sha256": "933af4eeb43890124faf73193d75166fdf4eeecfb3561e69ba15d4af38f3b1f5",
-          "size": 302929536
+          "sha256": "d4b543e0903e407ef67836a3882d0e4d576adaffbdd055fec3c148e124c8d928",
+          "size": 302951196
         }
       },
-      "ref": "ghcr.io/brainy-org/models/arvel-sandbox-guest:75a4333c-linux-amd64@sha256:39399d6df511faa9ec27c5f70b58ced873394113939406c4fd65e0fe7453bf91",
+      "ref": "ghcr.io/brainy-org/models/arvel-sandbox-guest:4a1eef01-linux-amd64@sha256:6d659be33d24c4e98a5898ea1430a957c5dc29a2d208eb599d9585f5d8a308e3",
       "sources": [
         {
           "kernel": "6.18.60-0-virt",
@@ -66,7 +66,7 @@
           "what": "netboot vmlinuz-virt and modloop-virt (the kernel and its modules), minirootfs (the initramfs)"
         },
         {
-          "commit": "75a4333c0429dfa01b316d8ea3e1ffd048c0f086",
+          "commit": "4a1eef0194175d666a22cdffc9139b410a981d9e",
           "licence": "the repository's",
           "name": "arvel-sandbox",
           "repo": "https://github.com/brainy-org/arvel-sandbox"
@@ -75,8 +75,8 @@
           "licence": "BSD-3-Clause and others (/usr/share/doc/chromium/copyright in each root)",
           "name": "chromium",
           "package": "chromium",
-          "source": "https://sources.debian.org/src/chromium/156.0.8078.108-1~deb12u1/",
-          "version": "156.0.8078.108-1~deb12u1",
+          "source": "https://sources.debian.org/src/chromium/156.0.8078.114-1~deb12u1/",
+          "version": "156.0.8078.114-1~deb12u1",
           "what": "Debian's chromium package (bookworm-security), Playwright's browser in both roots"
         },
         {
@@ -105,53 +105,53 @@
     },
     "arvel-sandbox-guest-arm64": {
       "built_from": {
-        "commit": "75a4333c0429dfa01b316d8ea3e1ffd048c0f086",
+        "commit": "4a1eef0194175d666a22cdffc9139b410a981d9e",
         "dirty": false,
         "repo": "https://github.com/brainy-org/arvel-sandbox"
       },
       "files": {
         "Image.zst": {
-          "sha256": "1267671ac27123dbf080cdaeffb642cc00dfa14549d992c137b099ecbd51a2ac",
-          "size": 9746082
+          "sha256": "d829c34d4b40a1b0d60aee22f3ed4f6d9168a28d8850844f8f1e83f69d1ea9b1",
+          "size": 9746074
         },
         "NOTICE.md": {
-          "sha256": "468aca60b9098f5dfc9fed7ef2ee2e1df7c896367d030fecf7a819de57bfa313",
+          "sha256": "69161a044b86ece10e38e45e91ca34da3d3319bdc5b9c9018ad161d01405a294",
           "size": 2508
         },
         "guest.json": {
-          "sha256": "7458cabd08d957e0a5fd292925bf763195545a7fc65aa44cd487d4ddb35638cd",
+          "sha256": "053984472be07d542e1286ab6015739e181d3baac00c097230f29517d1c338df",
           "size": 2324
         },
         "initramfs.cpio.gz": {
-          "sha256": "4dbf4060ce0aa8a843c08109db6d76ace92617f68d0f950475c3cea9d63ef810",
-          "size": 12779869
+          "sha256": "34092ecb75eb0a14bfc3aa9132b6cf064bf1d21a6b8ba81c009e1ec8bb59a2fa",
+          "size": 12777020
         },
         "packages-sandbox.txt": {
-          "sha256": "b1e369041ec38cb87b9a89d2b7f73bfbbd54f89fb745d34ead38750564b8008a",
-          "size": 20132
+          "sha256": "a8fd34489fa569b24a0431b83b3d215da050ab16546ff7b4f0a426972c8aa728",
+          "size": 20157
         },
         "packages-toolbox.txt": {
-          "sha256": "0bf12ba0e5c1a967556b3f90501c66c29652ad1e98decb595535484635707bee",
-          "size": 6793
+          "sha256": "53881ee016cc75f9c87cca1c6c847404538e9a6ef8aee921b92f645d78240552",
+          "size": 6810
         },
         "sandbox-root.img.zst": {
-          "sha256": "2edcc49de56fcd70d9cd44676a52836c240c34b77497c31907296eb3e2f0f090",
-          "size": 788392346
+          "sha256": "2e9ba1087c4ea130056ae9c1d52d759a570b3c1837186d44eb4615200fb074dd",
+          "size": 796061828
         },
         "sandbox-rootfs.tar.zst": {
-          "sha256": "e6ec4e9c47a9f622c67cda1e17c33f96b6c3db7ca4115ccd006d23ab77f86a1a",
-          "size": 443679844
+          "sha256": "99a8b618a6109bcf98be65f8b9c113191c94ee33701210a4609b91ee40bee705",
+          "size": 443698279
         },
         "toolbox-root.img.zst": {
-          "sha256": "66c5a038ac968275593d3733c6398f44b8e40bf423f0d957c97e7978fc21a298",
-          "size": 509010557
+          "sha256": "1fd9e82e644110da7951ab448cb3596d13fa1520a32260c7fa53fd97a0d2e763",
+          "size": 505126339
         },
         "toolbox-rootfs.tar.zst": {
-          "sha256": "a019b1086190bd10beb81b52d040fc7eaf59b032d9f235765d0659cb96d426ee",
-          "size": 302591626
+          "sha256": "79ffb9e0eadf5a186cb99488457326ca5ddbd19257c68c02fcbfe3c0e087ef0e",
+          "size": 302616311
         }
       },
-      "ref": "ghcr.io/brainy-org/models/arvel-sandbox-guest:75a4333c-linux-arm64@sha256:547214486a8dc5bbcdc8373417f2f0b8bb33b98abb3415df758e6511b6a82dcf",
+      "ref": "ghcr.io/brainy-org/models/arvel-sandbox-guest:4a1eef01-linux-arm64@sha256:9c8f5bb1ba7e62738a30e54322810dfb6e6fe0a269f65dd4a91f86f411462138",
       "sources": [
         {
           "kernel": "6.18.60-0-virt",
@@ -161,7 +161,7 @@
           "what": "netboot vmlinuz-virt and modloop-virt (the kernel and its modules), minirootfs (the initramfs)"
         },
         {
-          "commit": "75a4333c0429dfa01b316d8ea3e1ffd048c0f086",
+          "commit": "4a1eef0194175d666a22cdffc9139b410a981d9e",
           "licence": "the repository's",
           "name": "arvel-sandbox",
           "repo": "https://github.com/brainy-org/arvel-sandbox"
@@ -170,8 +170,8 @@
           "licence": "BSD-3-Clause and others (/usr/share/doc/chromium/copyright in each root)",
           "name": "chromium",
           "package": "chromium",
-          "source": "https://sources.debian.org/src/chromium/156.0.8078.108-1~deb12u1/",
-          "version": "156.0.8078.108-1~deb12u1",
+          "source": "https://sources.debian.org/src/chromium/156.0.8078.114-1~deb12u1/",
+          "version": "156.0.8078.114-1~deb12u1",
           "what": "Debian's chromium package (bookworm-security), Playwright's browser in both roots"
         },
         {
