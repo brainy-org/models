@@ -16,7 +16,7 @@
     uv run mirror.py images                copy the third-party images to ghcr.io/brainy-org/mirror
     uv run mirror.py vendor                push the build inputs image (ffmpeg, libparakeet)
     uv run mirror.py ci RUN                take the libraries a run of native.yml built into .work/
-    python3 mirror.py guest DIR            push arvel-sandbox's guest, built there, and record it
+    python3 mirror.py guest DIR            push brig's guest, built there, and record it
 
 Every source is a commit (or a file with its sha256), never a branch or a
 tag: what is mirrored is what was reviewed. A bundle is an OCI artifact, one
@@ -1209,11 +1209,13 @@ def ci(run: str) -> None:
         print(f"{name}: taken from run {run}", flush=True)
 
 
-# arvel-sandbox's guest (`arvel-sandbox-guest`): built there, not here (its
-# guest/build.sh, guest/disks.sh and guest/bundle.sh, on a Mac in a builder
-# VM or on Linux in a chroot: .github/workflows/guest.yml), one tag per
-# architecture; this pushes the folder bundle.sh made and records it.
-GUEST_PACKAGE = "arvel-sandbox-guest"
+# brig's guest (`brig-guest`): built there, not here (its guest/build.sh,
+# guest/disks.sh and guest/bundle.sh, on a Mac in a builder VM or on Linux in a
+# chroot: .github/workflows/guest.yml), one tag per architecture; this pushes
+# the folder bundle.sh made and records it. The bundles built before brig was
+# renamed (from arvel-sandbox, 2026-12-15) are `arvel-sandbox-guest-<arch>` in
+# the lock: published, immutable, left as they are until brig pins a new one.
+GUEST_PACKAGE = "brig-guest"
 GUEST_FILES = (
     "guest.json",
     "Image.zst",
@@ -1224,7 +1226,7 @@ GUEST_FILES = (
 GUEST_OPTIONAL = (
     "sandbox-rootfs.tar.zst",
     "toolbox-rootfs.tar.zst",
-    # amd64: the root disks as VHDX, what sandbox-vm boots on Windows (HCS).
+    # amd64: the root disks as VHDX, what brig boots on Windows (HCS).
     "sandbox-root.vhdx.zst",
     "toolbox-root.vhdx.zst",
     "packages-sandbox.txt",
@@ -1234,12 +1236,14 @@ GUEST_OPTIONAL = (
 
 def _guest_notice(record: dict) -> str:
     sources = record["sources"]
+    # A bundle.sh of before the rename named the source arvel-sandbox.
+    own = "brig" if "brig" in sources else "arvel-sandbox"
     rows = [
         (
-            "arvel-sandbox",
-            f"{sources['arvel-sandbox']['repo']} at `{record['commit']}`"
+            own,
+            f"{sources[own]['repo']} at `{record['commit']}`"
             + (" (with uncommitted changes)" if record.get("dirty") else ""),
-            "sandboxd, arvel-guest, init scripts, image/ files: brainy-org's own code",
+            "brigd, brig-agent, init scripts, image/ files: brainy-org's own code",
         ),
         (
             "Linux kernel and modules",
@@ -1297,7 +1301,7 @@ def _guest_notice(record: dict) -> str:
         f"# {GUEST_PACKAGE} ({record['arch']})",
         "",
         (
-            "The guest arvel-sandbox's sandbox-vm boots: kernel, initramfs and the sandbox's and "
+            "The guest brig boots: kernel, initramfs and the sandbox's and "
             "the toolbox's root disks (zstd), with the same roots as plain tars for a pod's image."
         ),
         "",
@@ -1324,12 +1328,12 @@ def _guest_notice(record: dict) -> str:
 
 
 def guest(directory: Path) -> None:
-    """Pushes the guest folder arvel-sandbox's guest/bundle.sh made and
-    records it as `arvel-sandbox-guest-<arch>`. Needs nothing but oras."""
+    """Pushes the guest folder brig's guest/bundle.sh made and records it as
+    `brig-guest-<arch>`. Needs nothing but oras."""
     directory = directory.resolve()
     for name in GUEST_FILES:
         if not (directory / name).is_file():
-            sys.exit(f"guest: {directory / name} is missing (arvel-sandbox's guest/bundle.sh)")
+            sys.exit(f"guest: {directory / name} is missing (brig's guest/bundle.sh)")
     record = json.loads((directory / "guest.json").read_text())
     arch, commit = record["arch"], record["commit"]
     if arch not in ("arm64", "amd64") or not re.fullmatch(r"[0-9a-f]{40}", commit):
@@ -1348,17 +1352,17 @@ def guest(directory: Path) -> None:
     print(f"{GUEST_PACKAGE}: pushing {len(files)} files to {reference}", flush=True)
     digest = _oras_push(
         reference,
-        f"arvel-sandbox's guest for linux/{arch}: kernel, initramfs, root disks",
+        f"brig's guest for linux/{arch}: kernel, initramfs, root disks",
         directory,
         files,
     )
     lock = _lock()
     lock["bundles"][f"{GUEST_PACKAGE}-{arch}"] = {
         "ref": f"{reference}@{digest}",
-        "used_by": ["arvel-sandbox (sandbox-vm's guest)"],
+        "used_by": ["brig (brig's guest)"],
         "sources": [{"name": name, **source} for name, source in sorted(record["sources"].items())],
         "built_from": {
-            "repo": "https://github.com/brainy-org/arvel-sandbox",
+            "repo": "https://github.com/brainy-org/brig",
             "commit": commit,
             "dirty": bool(record.get("dirty")),
         },
@@ -1388,7 +1392,7 @@ def main() -> int:
     sub.add_parser("vendor")
     sub.add_parser("ci").add_argument("run", help="the id of a run of native.yml")
     sub.add_parser("guest").add_argument(
-        "directory", type=Path, help="the folder arvel-sandbox's guest/bundle.sh made"
+        "directory", type=Path, help="the folder brig's guest/bundle.sh made"
     )
     arguments = parser.parse_args()
     if arguments.command == "guest":

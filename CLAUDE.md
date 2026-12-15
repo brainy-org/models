@@ -16,7 +16,7 @@ uv run mirror.py build <bundle>    # fetch and check into .work/, no push
 uv run mirror.py push <bundle>     # needs `oras login ghcr.io` (write:packages)
 uv run mirror.py images | vendor
 uv run mirror.py ci <run id>       # libraries built by native.yml into .work/
-python3 mirror.py guest <dir>      # arvel-sandbox's guest, built there (guest/bundle.sh)
+python3 mirror.py guest <dir>      # brig's guest, built there (guest/bundle.sh)
 uvx ruff check .                   # mirror.py and finetune/ (ruff.toml)
 ```
 
@@ -33,11 +33,13 @@ uvx ruff check .                   # mirror.py and finetune/ (ruff.toml)
 - **Changing a pin is a change in every consumer** (README, "Consumers"):
   brainy-worker's `models.json`, the charts' `tei.*`, the compose files,
   logbook's `crates/engine/src/mirror.rs`, arvel's
-  `src/setup/mirror/pins.rs`, arvel-sandbox's `cmd/sandbox-vm/guestpin.go`.
+  `src/setup/mirror/pins.rs`, brig's `cmd/brig/guestpin.go`.
   One commit per repository.
-- **`arvel-sandbox-guest` is built by arvel-sandbox, recorded here**: its
+- **`brig-guest` is built by brig, recorded here** (`arvel-sandbox-guest`
+  until brig's rename, 2026-12-15: those entries stay, published and pinned
+  until the next build): its
   sources are its `guest.json` (Alpine, static curl, Debian's layer by digest,
-  Playwright, Debian's chromium, the arvel-sandbox commit); no Google Chrome
+  Playwright, Debian's chromium, the brig commit); no Google Chrome
   (Playwright's own `chromium` is Chrome for Testing, with Widevine: not
   redistributable); `mirror.py guest` refuses a folder
   with a file it does not know. A dirty tree's bundle is tagged `-dirty`.
