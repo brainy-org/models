@@ -198,6 +198,204 @@
         "arvel-sandbox (sandbox-vm's guest)"
       ]
     },
+    "brig-guest-amd64": {
+      "built_from": {
+        "commit": "65ea6a42cc548787bfca32312ff967886c7d9e31",
+        "dirty": false,
+        "repo": "https://github.com/brainy-org/brig"
+      },
+      "files": {
+        "Image.zst": {
+          "sha256": "aa3f1b5df399dd4224a75d15b4bc18b5de458cd2d689b29a0e426e3e8d691fea",
+          "size": 12528433
+        },
+        "NOTICE.md": {
+          "sha256": "a3e13d81581ce9a1c9d56165cd6f121485cdc028051e5733c6685907a131564c",
+          "size": 2455
+        },
+        "guest.json": {
+          "sha256": "0de80bca3d536f7524a0abd62ea29dec9efc427531ddc8b884eec5e7df5a039f",
+          "size": 2724
+        },
+        "initramfs.cpio.gz": {
+          "sha256": "0a1b8482dc459bca3a1441d36d5591d5bed874368d648dd76de7eac1bd40d43b",
+          "size": 13004295
+        },
+        "packages-sandbox.txt": {
+          "sha256": "bffe2bcbe081f15495517cd59ca2a736471a4aca79690a3b350d4b4cd3f6f9ab",
+          "size": 20206
+        },
+        "packages-toolbox.txt": {
+          "sha256": "883974e0fa63fc34758402ccb663b99b0557255828483ad78248fd596b5101ff",
+          "size": 6858
+        },
+        "sandbox-root.img.zst": {
+          "sha256": "30aee5ce3811bb60ae2b21f0f15df090ea8cb3adf5ea95da50560a2b64ea85f2",
+          "size": 743345787
+        },
+        "sandbox-root.vhdx.zst": {
+          "sha256": "18e6ff2a4f111b329e260144fc0fe09aef0b2b6495456e25e7a0fdc1ae6b5a13",
+          "size": 742594442
+        },
+        "sandbox-rootfs.tar.zst": {
+          "sha256": "81c42100b249b2db334ffa4ed40dcaa08f67ffb49580431623bb4fe229a86697",
+          "size": 448653977
+        },
+        "toolbox-root.img.zst": {
+          "sha256": "01eba4ca1bb36fb2a694ea10d6642fec1f9010c8fdb0eb1abf02f03e10e2ac9a",
+          "size": 519497907
+        },
+        "toolbox-root.vhdx.zst": {
+          "sha256": "a0509a523b791f38e339e1940bb85f9a46c7f030ae1bc94a2aecd2b27b1f2e11",
+          "size": 519291785
+        },
+        "toolbox-rootfs.tar.zst": {
+          "sha256": "75c14d8f28bbc5954c7a4aee5929d5a549aeec4972b0ad73d0312cf452774f54",
+          "size": 302924315
+        }
+      },
+      "ref": "ghcr.io/brainy-org/models/brig-guest:65ea6a42-linux-amd64@sha256:d671d81ac4f7b067189b5f6ed3bc19b269229ce7773a26820436ac87ee712baf",
+      "sources": [
+        {
+          "kernel": "6.18.60-0-virt",
+          "licence": "GPL-2.0 (Linux), busybox GPL-2.0, musl MIT, others per package",
+          "name": "alpine",
+          "version": "3.24.4",
+          "what": "netboot vmlinuz-virt and modloop-virt (the kernel and its modules), minirootfs (the initramfs)"
+        },
+        {
+          "commit": "65ea6a42cc548787bfca32312ff967886c7d9e31",
+          "licence": "the repository's",
+          "name": "brig",
+          "repo": "https://github.com/brainy-org/brig"
+        },
+        {
+          "licence": "BSD-3-Clause and others (/usr/share/doc/chromium/copyright in each root)",
+          "name": "chromium",
+          "package": "chromium",
+          "source": "https://sources.debian.org/src/chromium/156.0.8078.149-1~deb12u1/",
+          "version": "156.0.8078.149-1~deb12u1",
+          "what": "Debian's chromium package (bookworm-security), Playwright's browser in both roots"
+        },
+        {
+          "image": "debian:bookworm-slim",
+          "layer": "sha256:dd051e1b8c92ff101fa3071ab97ea4924885942f15644e01c3dc095764e863e3",
+          "licence": "per package (/usr/share/doc/*/copyright in each root)",
+          "name": "debian",
+          "packages": "packages-sandbox.txt, packages-toolbox.txt",
+          "upgraded": "at build time"
+        },
+        {
+          "licence": "Apache-2.0",
+          "name": "playwright",
+          "version": "1.64.1"
+        },
+        {
+          "licence": "curl (MIT-like)",
+          "name": "static-curl",
+          "repo": "https://github.com/stunnel/static-curl",
+          "version": "8.23.0-1"
+        }
+      ],
+      "used_by": [
+        "brig (brig's guest)"
+      ]
+    },
+    "brig-guest-arm64": {
+      "built_from": {
+        "commit": "65ea6a42cc548787bfca32312ff967886c7d9e31",
+        "dirty": false,
+        "repo": "https://github.com/brainy-org/brig"
+      },
+      "files": {
+        "Image.zst": {
+          "sha256": "d829c34d4b40a1b0d60aee22f3ed4f6d9168a28d8850844f8f1e83f69d1ea9b1",
+          "size": 9746074
+        },
+        "NOTICE.md": {
+          "sha256": "ff8b0dd5afecad3cc82fff1538a4fd78ad32d23bcef1e796fdfb56b674f2725b",
+          "size": 2455
+        },
+        "guest.json": {
+          "sha256": "945fd93936a0e7a0138b9d240b7b3ee8837dfe8448c1c90a2f7278a29e05c8f7",
+          "size": 2306
+        },
+        "initramfs.cpio.gz": {
+          "sha256": "bbcb1db2df696d71dd9d3e38532369c3ea8742e832b2c6b7909b45448ff0cff4",
+          "size": 12779420
+        },
+        "packages-sandbox.txt": {
+          "sha256": "abc99174589407960337614d6dd1088f1a6c15ffaf7d6ebb9aed926d1d106d90",
+          "size": 20157
+        },
+        "packages-toolbox.txt": {
+          "sha256": "55a394bf048b38ca49d1cb91ba71651f22eb26c8dc8fb5a958104261406c816f",
+          "size": 6810
+        },
+        "sandbox-root.img.zst": {
+          "sha256": "7e9788284cf30ec6a2652dada874556e68a90ab82865be5ae7a4354a148db886",
+          "size": 783250736
+        },
+        "sandbox-rootfs.tar.zst": {
+          "sha256": "e9ebcaa80d8e6ca9c37ddc46abd15939788e34a539c89affb4a8ae26f1df2bcb",
+          "size": 443774032
+        },
+        "toolbox-root.img.zst": {
+          "sha256": "aab282616973205d65a45325ec87b67bc525d6b2704157ff55faa864cd2ce89b",
+          "size": 512232334
+        },
+        "toolbox-rootfs.tar.zst": {
+          "sha256": "dee4f83c5ffe587e0afdd4841b7f765d94aafeb19b37c3d12bf6e406752bf779",
+          "size": 302627433
+        }
+      },
+      "ref": "ghcr.io/brainy-org/models/brig-guest:65ea6a42-linux-arm64@sha256:6409c64d43fc98b73d17510037cc29e80ad297c88a2f07b002524fae5491c64a",
+      "sources": [
+        {
+          "kernel": "6.18.60-0-virt",
+          "licence": "GPL-2.0 (Linux), busybox GPL-2.0, musl MIT, others per package",
+          "name": "alpine",
+          "version": "3.24.4",
+          "what": "netboot vmlinuz-virt and modloop-virt (the kernel and its modules), minirootfs (the initramfs)"
+        },
+        {
+          "commit": "65ea6a42cc548787bfca32312ff967886c7d9e31",
+          "licence": "the repository's",
+          "name": "brig",
+          "repo": "https://github.com/brainy-org/brig"
+        },
+        {
+          "licence": "BSD-3-Clause and others (/usr/share/doc/chromium/copyright in each root)",
+          "name": "chromium",
+          "package": "chromium",
+          "source": "https://sources.debian.org/src/chromium/156.0.8078.149-1~deb12u1/",
+          "version": "156.0.8078.149-1~deb12u1",
+          "what": "Debian's chromium package (bookworm-security), Playwright's browser in both roots"
+        },
+        {
+          "image": "debian:bookworm-slim",
+          "layer": "sha256:2d66c782e4847b8495b17a4b86be1159aa13d140fe4fd17cb1d536953d5114c6",
+          "licence": "per package (/usr/share/doc/*/copyright in each root)",
+          "name": "debian",
+          "packages": "packages-sandbox.txt, packages-toolbox.txt",
+          "upgraded": "at build time"
+        },
+        {
+          "licence": "Apache-2.0",
+          "name": "playwright",
+          "version": "1.64.1"
+        },
+        {
+          "licence": "curl (MIT-like)",
+          "name": "static-curl",
+          "repo": "https://github.com/stunnel/static-curl",
+          "version": "8.23.0-1"
+        }
+      ],
+      "used_by": [
+        "brig (brig's guest)"
+      ]
+    },
     "docling": {
       "files": {
         "NOTICE.md": {
